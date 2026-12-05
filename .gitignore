@@ -3,6 +3,11 @@
 !.env.example
 __pycache__/
 *.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
 benchmark_results/
 benchmark_comparison/
 aws_benchmark_results/
