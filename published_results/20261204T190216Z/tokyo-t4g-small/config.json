@@ -1,0 +1,16 @@
+{
+  "hours": 0.08333333,
+  "interval_seconds": 5.0,
+  "request_timeout_seconds": 5,
+  "output_directory": "results/20261204T190423556019Z-tokyo-t4g-small",
+  "node_label": "tokyo-t4g-small",
+  "polygon_rpc_endpoints": [
+    {
+      "label": "polygon_public",
+      "host": "polygon-rpc.com"
+    }
+  ],
+  "chainlink_feed_address": "0xc907E116054Ad103354f2D350FD2514433D57F6f",
+  "token_override_count": 0,
+  "user_websocket_enabled": false
+}

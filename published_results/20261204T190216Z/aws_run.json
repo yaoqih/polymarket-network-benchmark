@@ -1,0 +1,42 @@
+{
+  "instance_type": "t4g.small",
+  "regions": {
+    "eu-west-1": {
+      "cleanup_verified": true,
+      "cleanup_verified_at": "2026-12-04T19:15:20.366914+00:00",
+      "compute_usd_per_hour": 0.0184,
+      "zone": "eu-west-1b",
+      "label": "dublin"
+    },
+    "us-east-2": {
+      "cleanup_verified": true,
+      "cleanup_verified_at": "2026-12-04T19:15:13.477304+00:00",
+      "compute_usd_per_hour": 0.0168,
+      "zone": "us-east-2b",
+      "label": "ohio"
+    },
+    "us-east-1": {
+      "cleanup_verified": true,
+      "cleanup_verified_at": "2026-12-04T19:15:14.097758+00:00",
+      "compute_usd_per_hour": 0.0168,
+      "zone": "us-east-1c",
+      "label": "virginia"
+    },
+    "eu-central-1": {
+      "cleanup_verified": true,
+      "cleanup_verified_at": "2026-12-04T19:14:59.819927+00:00",
+      "compute_usd_per_hour": 0.0192,
+      "zone": "eu-central-1c",
+      "label": "frankfurt"
+    },
+    "ap-northeast-1": {
+      "cleanup_verified": true,
+      "cleanup_verified_at": "2026-12-04T19:15:10.842446+00:00",
+      "compute_usd_per_hour": 0.0216,
+      "zone": "ap-northeast-1a",
+      "label": "tokyo"
+    }
+  },
+  "errors": {},
+  "shared_cleanup_errors": []
+}

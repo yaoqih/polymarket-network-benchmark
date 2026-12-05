@@ -1,0 +1,205 @@
+{
+  "frankfurt": {
+    "start_ns": 1796425200063487603,
+    "end_ns": 1796425560084623840,
+    "elapsed_s": 360.021136237,
+    "geoblock": [],
+    "clock": [
+      {
+        "system_offset_ms": 0.007788000000000001,
+        "root_dispersion_ms": 0.5908359999999999,
+        "leap_status": "Normal"
+      },
+      {
+        "system_offset_ms": 0.0030800000000000003,
+        "root_dispersion_ms": 0.42700499999999997,
+        "leap_status": "Normal"
+      }
+    ],
+    "events": {
+      "clock": 2,
+      "start": 1,
+      "geo_error": 6,
+      "clob_book": 177,
+      "end": 1
+    },
+    "connections": {}
+  },
+  "london": {
+    "start_ns": 1796425200047085442,
+    "end_ns": 1796425560064891767,
+    "elapsed_s": 360.017806325,
+    "geoblock": [],
+    "clock": [
+      {
+        "system_offset_ms": 0.0023350000000000003,
+        "root_dispersion_ms": 0.43030999999999997,
+        "leap_status": "Normal"
+      },
+      {
+        "system_offset_ms": -0.002493,
+        "root_dispersion_ms": 0.17011,
+        "leap_status": "Normal"
+      }
+    ],
+    "events": {
+      "clock": 2,
+      "start": 1,
+      "geo_error": 6,
+      "clob_book": 179,
+      "end": 1
+    },
+    "connections": {}
+  },
+  "paris": {
+    "start_ns": 1796425200063653209,
+    "end_ns": 1796425560083330405,
+    "elapsed_s": 360.019677196,
+    "geoblock": [],
+    "clock": [
+      {
+        "system_offset_ms": 0.009052000000000001,
+        "root_dispersion_ms": 0.255971,
+        "leap_status": "Normal"
+      },
+      {
+        "system_offset_ms": 0.001375,
+        "root_dispersion_ms": 0.209404,
+        "leap_status": "Normal"
+      }
+    ],
+    "events": {
+      "clock": 2,
+      "start": 1,
+      "geo_error": 6,
+      "clob_book": 178,
+      "end": 1
+    },
+    "connections": {}
+  },
+  "tokyo": {
+    "start_ns": 1796425200019547109,
+    "end_ns": 1796425561024593195,
+    "elapsed_s": 361.005046086,
+    "geoblock": [],
+    "clock": [
+      {
+        "system_offset_ms": -1.9e-05,
+        "root_dispersion_ms": 0.247931,
+        "leap_status": "Normal"
+      },
+      {
+        "system_offset_ms": 0.0018169999999999998,
+        "root_dispersion_ms": 0.181745,
+        "leap_status": "Normal"
+      }
+    ],
+    "events": {
+      "clock": 2,
+      "start": 1,
+      "geo_error": 6,
+      "connection": 1,
+      "trade": 52789,
+      "relay_socket": 2,
+      "clob_book": 160,
+      "end": 1
+    },
+    "connections": {
+      "binance": {
+        "connected": 1
+      }
+    }
+  },
+  "zurich": {
+    "start_ns": 1796425200100179995,
+    "end_ns": 1796425561136594695,
+    "elapsed_s": 361.0364147,
+    "geoblock": [],
+    "clock": [
+      {
+        "system_offset_ms": 0.006605000000000001,
+        "root_dispersion_ms": 0.467394,
+        "leap_status": "Normal"
+      },
+      {
+        "system_offset_ms": 0.001339,
+        "root_dispersion_ms": 0.449014,
+        "leap_status": "Normal"
+      }
+    ],
+    "events": {
+      "clock": 2,
+      "start": 1,
+      "geo_error": 6,
+      "relayed_trade": 26380,
+      "connection": 6,
+      "clob_book": 177,
+      "trade": 125386,
+      "end": 1
+    },
+    "connections": {
+      "binance": {
+        "connected": 1
+      },
+      "bitstamp": {
+        "connected": 1
+      },
+      "chainlink_rtds": {
+        "connected": 1
+      },
+      "coinbase": {
+        "connected": 1
+      },
+      "deribit": {
+        "connected": 1
+      },
+      "kraken": {
+        "connected": 1
+      }
+    }
+  },
+  "relay": {
+    "direct_count": 52635,
+    "public_count": 13190,
+    "peering_count": 13190,
+    "matched_count": 13158,
+    "peering_faster_than_direct_count": 334,
+    "p50_p95_p99_ms": {
+      "direct_age_ms": [
+        112.8140869140625,
+        117.4636962890625,
+        139.19908447265624
+      ],
+      "public_age_ms": [
+        114.024658203125,
+        119.15703125,
+        134.220419921875
+      ],
+      "peering_age_ms": [
+        113.41650390625,
+        117.98702392578124,
+        129.52715576171875
+      ],
+      "public_hop_ms": [
+        111.118081,
+        112.25161355,
+        115.41604566000002
+      ],
+      "peering_hop_ms": [
+        110.5207315,
+        110.99016499999999,
+        112.07262101
+      ],
+      "public_minus_peering_ms": [
+        0.6036484999999999,
+        1.24102315,
+        4.653592929999999
+      ],
+      "direct_minus_peering_ms": [
+        -0.5989515,
+        -0.14661075,
+        13.761450589999999
+      ]
+    }
+  }
+}

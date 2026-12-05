@@ -1,0 +1,48 @@
+{
+  "instance_type": "t4g.small",
+  "requested_minutes": 30,
+  "regions": {
+    "eu-west-1": {
+      "label": null,
+      "zone": "eu-west-1a",
+      "compute_usd_per_hour": 0.0184,
+      "estimated_monthly_usd": 17.786,
+      "estimated_run_usd": 0.015235,
+      "cleanup_verified": true,
+      "cleanup_verified_at": null,
+      "result_directory": null
+    },
+    "eu-south-2": {
+      "label": null,
+      "zone": "eu-south-2a",
+      "compute_usd_per_hour": 0.0184,
+      "estimated_monthly_usd": 17.786,
+      "estimated_run_usd": 0.015228,
+      "cleanup_verified": true,
+      "cleanup_verified_at": null,
+      "result_directory": null
+    },
+    "eu-central-2": {
+      "label": null,
+      "zone": "eu-central-2a",
+      "compute_usd_per_hour": 0.0211,
+      "estimated_monthly_usd": 19.9666,
+      "estimated_run_usd": 0.017079,
+      "cleanup_verified": true,
+      "cleanup_verified_at": null,
+      "result_directory": null
+    },
+    "eu-north-1": {
+      "label": null,
+      "zone": "eu-north-1a",
+      "compute_usd_per_hour": 0.0172,
+      "estimated_monthly_usd": 16.8748,
+      "estimated_run_usd": 0.014441,
+      "cleanup_verified": true,
+      "cleanup_verified_at": null,
+      "result_directory": null
+    }
+  },
+  "estimated_total_usd": 0.061983,
+  "shared_cleanup_verified": true
+}

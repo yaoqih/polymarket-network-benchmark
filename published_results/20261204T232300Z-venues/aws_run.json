@@ -1,0 +1,140 @@
+{
+  "instance_type": "t4g.small",
+  "production_orders_submitted": 0,
+  "local_account_preflight": {
+    "http_status": 401,
+    "closed_only": null
+  },
+  "windows": {
+    "extended": "2026-12-04T23:00:00.000Z",
+    "reference": "2026-12-04T23:23:00.000Z",
+    "venues": "2026-12-04T23:28:00.000Z"
+  },
+  "polymarket_geoblock": {
+    "eu-central-1": [
+      {
+        "status": null,
+        "country": "DE",
+        "region": "HE"
+      },
+      {
+        "status": null,
+        "country": "DE",
+        "region": "HE"
+      },
+      {
+        "status": null,
+        "country": "DE",
+        "region": "HE"
+      }
+    ],
+    "eu-west-3": [
+      {
+        "status": null,
+        "country": "FR",
+        "region": "IDF"
+      },
+      {
+        "status": null,
+        "country": "FR",
+        "region": "IDF"
+      },
+      {
+        "status": null,
+        "country": "FR",
+        "region": "IDF"
+      }
+    ],
+    "eu-west-2": [
+      {
+        "status": null,
+        "country": "GB",
+        "region": "ENG"
+      },
+      {
+        "status": null,
+        "country": "GB",
+        "region": "ENG"
+      },
+      {
+        "status": null,
+        "country": "GB",
+        "region": "ENG"
+      }
+    ],
+    "eu-central-2": [
+      {
+        "status": null,
+        "country": "CH",
+        "region": "ZH"
+      },
+      {
+        "status": null,
+        "country": "CH",
+        "region": "ZH"
+      },
+      {
+        "status": null,
+        "country": "CH",
+        "region": "ZH"
+      }
+    ]
+  },
+  "cleanup": {
+    "regional": {
+      "eu-central-1": {
+        "live_instances": 0,
+        "security_groups": 0,
+        "volumes": 0
+      },
+      "eu-west-3": {
+        "live_instances": 0,
+        "security_groups": 0,
+        "volumes": 0
+      },
+      "eu-west-2": {
+        "live_instances": 0,
+        "security_groups": 0,
+        "volumes": 0
+      },
+      "eu-central-2": {
+        "live_instances": 0,
+        "security_groups": 0,
+        "volumes": 0
+      },
+      "ap-northeast-1": {
+        "live_instances": 0,
+        "security_groups": 0,
+        "volumes": 0
+      },
+      "eu-west-1": {
+        "live_instances": 0,
+        "security_groups": 0,
+        "volumes": 0
+      },
+      "eu-south-2": {
+        "live_instances": 0,
+        "security_groups": 0,
+        "volumes": 0
+      },
+      "eu-north-1": {
+        "live_instances": 0,
+        "security_groups": 0,
+        "volumes": 0
+      },
+      "us-east-1": {
+        "live_instances": 0,
+        "security_groups": 0,
+        "volumes": 0
+      }
+    },
+    "shared": {
+      "bucket": true,
+      "role": true,
+      "profile": true,
+      "ap-northeast-1": true,
+      "eu-central-2": true,
+      "peering": true
+    }
+  }
+}
