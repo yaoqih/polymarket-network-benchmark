@@ -2,11 +2,28 @@
 
 ![自动测试](https://github.com/yaoqih/polymarket-network-benchmark/actions/workflows/tests.yml/badge.svg)
 
-在云主机上测量 Polymarket、Binance、Coinbase、Kraken、Polygon 等服务的行情到达时间、网络往返、接口响应、断线和超时。本项目包含可复跑的 Python 工具、AWS 多地区运行器及 2026 年 12 月 4 日的实测结果。
+在云主机上测量 Polymarket、Binance、Coinbase、Kraken、Polygon 等服务的行情到达时间、网络往返、接口响应、断线和超时。本项目包含可复跑的 Python 只读工具、AWS 多地区运行器，以及 2026 年 12 月 4 日的行情测试和 12 月 6 日的生产订单测试。
 
-**测试结论：** 在本次 AWS 样本中，苏黎世是地区接口返回允许的节点里 Polymarket 盘口较快的地点之一。Coinbase、Kraken 和 Binance 的最优地点并不相同。所有结果只描述测试时段的网络与公开接口，不代表订单能被 Polymarket 接受。
+12 月 6 日，都柏林和苏黎世的生产 CLOB 均接受了测试挂单，两笔订单随后成功撤销，成交量均为零。都柏林的 `/api/geoblock` 在同一次测试中返回 `blocked`，生产 API 仍接受了开仓单。
 
 ## 实测结果
+
+### 都柏林与苏黎世生产挂单和撤单
+
+2026 年 12 月 6 日，两地各使用一台 AWS `t4g.small`（Amazon Linux 2023 ARM64）。公开行情并行采集约五分钟。随后两地对同一 BTC 15 分钟市场各提交一笔 post-only GTD 限价买单，买入 Up 5 份，限价 0.01 pUSD，每笔名义金额 0.05 pUSD。下单返回 `live` 后立即撤单，最终均为 `CANCELED`。
+
+| 指标（ms） | 都柏林 `eu-west-1` | 苏黎世 `eu-central-2` |
+|---|---:|---:|
+| 下单 HTTP 完整响应 | 88.67 | 105.58 |
+| 下单发出 → User WS 挂单回报 | 72.82 | 103.76 |
+| 撤单 HTTP 完整响应 | 32.87 | 56.64 |
+| 撤单发出 → User WS 撤单回报 | 30.43 | 53.58 |
+| 下单发出 → User WS 撤单回报 | 119.33 | 159.39 |
+| 保持连接的读簿响应 P50 / P95 / P99 | 24.46 / 38.37 / 45.21 | 29.12 / 43.16 / 48.47 |
+| 行情 WS 往返 P50 / P95 / P99 | 12.74 / 16.38 / 19.13 | 19.91 / 20.94 / 21.04 |
+| Polymarket 盘口消息年龄 P50 / P95 / P99 | 19.68 / 49.57 / 191.22 | 23.68 / 73.02 / 142.57 |
+
+实单每地一笔，订单请求复用 HTTPS 连接，本轮无成交与结算延迟样本。苏黎世地区检查返回 `allowed`。都柏林的实测结果符合 Polymarket 将爱尔兰列为前端仅可平仓、API 可开仓的说明。 [两地完整报告与数据](published_results/20261206T1528Z-dublin-zurich-trading/REPORT.md) · [Polymarket 地区规则](https://docs.polymarket.com/api-reference/geoblock)
 
 ### 九地行情与 Polymarket
 
@@ -74,10 +91,11 @@ Coinbase、Kraken 的 WebSocket 测试在另一个相邻的五分钟窗口采集
 
 对 13,158 笔三条路径都收到的 Binance 成交进行配对后，东京到苏黎世的 VPC 对等连接转发相对公网转发，中位数快 0.60 ms，单跳 P99 改善约 3.34 ms。相对苏黎世直接连接 Binance，对等连接路径的成交年龄 P99 快约 9.67 ms，但中位数慢 0.60 ms。此次未测试 AWS Global Accelerator。
 
-旧 RTDS 主题的 6 分钟连接中没有收到可用的 Chainlink 60 秒 TWAP 更新。生产 CLOB 下单、撤单和 User WebSocket 委托回报均未测量。所有地区、交易所和转发数据均附有逐节点文件及配对明细。
+12 月 4 日的扩展测试连接旧 RTDS 主题 6 分钟，期间未收到可用的 Chainlink 60 秒 TWAP 更新。该轮生产 CLOB 下单、撤单和 User WebSocket 委托回报均未测量。所有地区、交易所和转发数据均附有逐节点文件及配对明细。
 
 ### 结果文件
 
+- [都柏林与苏黎世订单生命周期](published_results/20261206T1528Z-dublin-zurich-trading/order-lifecycle.json)，含逐笔下单、撤单、WebSocket 回报和最终订单状态。
 - [九地综合报告](published_results/20261204T232300Z-venues/REPORT.md)：含地区状态、Polymarket、Binance、Coinbase、Kraken、Bitstamp 和 Deribit 对照。
 - [Coinbase 与 Kraken 指标](published_results/20261204T232300Z-venues/reference.csv)：九地往返、成交年龄和样本量。
 - [其他交易所与 Polymarket 指标](published_results/20261204T232300Z-venues/venues.csv)：各节点分位数表。
@@ -99,7 +117,7 @@ Coinbase、Kraken 的 WebSocket 测试在另一个相邻的五分钟窗口采集
 | Gamma | BTC 5 分钟及 15 分钟市场发现和 token ID |
 | Polymarket 地区接口 | 定时读取 `/api/geoblock`，记录地区状态但不保存出口公网 IP |
 
-本工具不会提交或签名订单，不会撤单，也不会广播链上交易。CLOB 的 GET 响应时间不是下单接受时间。地区接口返回允许也不能证明账户能开仓。
+仓库的基准命令执行只读测量。12 月 6 日的挂单与撤单由临时脚本单独执行，相关延迟从生产 CLOB HTTP 响应和 User WebSocket 回报取得。
 
 ## 安装与运行
 
@@ -202,7 +220,7 @@ python -m network_benchmark.extended --help
 - 指标对每类最多保留 100,000 个蓄水样本计算分位数。报告同时给出总样本数和分位数实际使用的样本数。
 - Polygon 的最新区块及 Chainlink 更新时间不代表交易广播或打包确认时间，也不等价于 Polymarket 结算采用的 60 秒 TWAP。
 - 本轮 AWS 结果是历史时段的短测。跨节点同笔成交比较只包含共同收到的样本，不应将其解释为长期服务水平承诺。
-- 本轮没有真实订单生命周期测试。真实下单、撤单、入簿确认和成交回报需要隔离的沙盒或经过授权的受控测试。
+- 12 月 6 日的订单测试覆盖生产挂单、撤单及其回报，每地一笔，成交和链上结算仍无样本。
 
 ## 开发与测试
 

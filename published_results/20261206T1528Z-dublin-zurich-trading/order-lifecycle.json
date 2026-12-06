@@ -1,0 +1,122 @@
+{
+  "eu-west-1": {
+    "geo": {
+      "blocked": true,
+      "country": "IE",
+      "region": "L"
+    },
+    "post_reused_connection": true,
+    "account": {
+      "status": 200,
+      "headers_ms": 32.109822000027634,
+      "total_ms": 32.135963000007905,
+      "closed_only": false
+    },
+    "post": {
+      "status": 200,
+      "headers_ms": 88.64396100002341,
+      "total_ms": 88.66501500003505,
+      "success": true,
+      "order_status": "live"
+    },
+    "cancel": [
+      {
+        "status": 200,
+        "headers_ms": 32.85484600008931,
+        "total_ms": 32.87380800000392,
+        "confirmed": true
+      }
+    ],
+    "final_order": {
+      "status": 200,
+      "headers_ms": 22.87165600003209,
+      "total_ms": 22.89149599999655,
+      "order_status": "CANCELED",
+      "size_matched": "0"
+    },
+    "ws": {
+      "connect_ms": 77.6422700000694,
+      "ping_samples_ms": [
+        14.107325999997556,
+        12.688436000025831,
+        12.756441000034101,
+        13.73568400007207
+      ],
+      "order_events": [
+        {
+          "kind": "PLACEMENT",
+          "status": "LIVE",
+          "size_matched": "0",
+          "from_post_ms": 72.81705399998464
+        },
+        {
+          "kind": "CANCELLATION",
+          "status": "CANCELED",
+          "size_matched": "0",
+          "from_post_ms": 119.33061099995393,
+          "from_cancel_ms": 30.428160000010394
+        }
+      ]
+    }
+  },
+  "eu-central-2": {
+    "geo": {
+      "blocked": false,
+      "country": "CH",
+      "region": "ZH"
+    },
+    "post_reused_connection": true,
+    "account": {
+      "status": 200,
+      "headers_ms": 30.69294900004752,
+      "total_ms": 30.714700000011362,
+      "closed_only": false
+    },
+    "post": {
+      "status": 200,
+      "headers_ms": 105.56134999997448,
+      "total_ms": 105.58064800000284,
+      "success": true,
+      "order_status": "live"
+    },
+    "cancel": [
+      {
+        "status": 200,
+        "headers_ms": 56.62196999997832,
+        "total_ms": 56.64348299999256,
+        "confirmed": true
+      }
+    ],
+    "final_order": {
+      "status": 200,
+      "headers_ms": 28.92714199994225,
+      "total_ms": 28.94829500000924,
+      "order_status": "CANCELED",
+      "size_matched": "0"
+    },
+    "ws": {
+      "connect_ms": 110.71385300008114,
+      "ping_samples_ms": [
+        20.01545399997849,
+        18.911094999988563,
+        20.256571999983862,
+        19.3385390000185
+      ],
+      "order_events": [
+        {
+          "kind": "PLACEMENT",
+          "status": "LIVE",
+          "size_matched": "0",
+          "from_post_ms": 103.75552799995057
+        },
+        {
+          "kind": "CANCELLATION",
+          "status": "CANCELED",
+          "size_matched": "0",
+          "from_post_ms": 159.38740999996662,
+          "from_cancel_ms": 53.577310999971814
+        }
+      ]
+    }
+  }
+}
